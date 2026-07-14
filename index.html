@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samuel's Space</title>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Poppins:wght@300;400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --text-main: #2c3e50;
+            --accent-color: #6c5ce7;
+            --tag-bg: rgba(108, 92, 231, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; 
+            padding: 30px 20px 100px 20px; 
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+        }
+
+        /* Nav Dock Bawah */
+        .nav-dock {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 12px 25px;
+            border-radius: 40px;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: #a4b0be;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .nav-btn:hover { color: var(--accent-color); }
+        
+        .nav-btn.active {
+            color: var(--accent-color);
+            transform: scale(1.2) translateY(-5px);
+        }
+
+        .nav-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        /* Halaman (Pages) */
+        .page {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title {
+            font-size: 1.2rem; font-weight: 700; color: var(--accent-color);
+            margin-bottom: 15px; display: flex; align-items: center; gap: 10px;
+        }
+        .page-title span { font-family: 'Gowun Dodum', sans-serif; font-size: 0.9rem; color: #888; }
+
+        /* --- HALAMAN 1 (ID CARD) --- */
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 2px dashed rgba(0, 0, 0, 0.05); padding-bottom: 15px; }
+        .school-logo { font-size: 24px; color: var(--accent-color); }
+        .school-name-kr { font-family: 'Gowun Dodum', sans-serif; font-size: 0.85rem; font-weight: bold; background: var(--tag-bg); padding: 4px 10px; border-radius: 12px; color: var(--accent-color); }
+        .profile-frame { width: 130px; height: 160px; margin: 0 auto 20px; border-radius: 16px; border: 4px solid #fff; box-shadow: 0 8px 16px rgba(0,0,0,0.1); background: #eee; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+        .profile-frame i { font-size: 50px; color: #b2bec3; }
+        .profile-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .student-name { font-size: 1.5rem; font-weight: 700; text-align: center; margin-bottom: 5px; }
+        .student-id { font-size: 0.85rem; color: #7f8c8d; text-align: center; margin-bottom: 20px; }
+        .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 25px; }
+        .info-item { background: rgba(255, 255, 255, 0.5); padding: 10px 15px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); }
+        .info-label { font-size: 0.75rem; color: #888; text-transform: uppercase; margin-bottom: 2px; }
+        .info-value { font-size: 0.95rem; font-weight: 600; }
+        .social-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .social-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 0; border-radius: 14px; text-decoration: none; color: #fff; font-size: 1.2rem; transition: transform 0.2s; }
+        .social-btn span { font-size: 0.65rem; margin-top: 4px; font-weight: 600; }
+        .btn-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .btn-wa { background: #25D366; }
+        .btn-tiktok { background: #000; }
+        .btn-github { background: #24292e; }
+
+        /* --- HALAMAN 2 (PORTFOLIO & MADING) --- */
+        .hobby-container { margin-bottom: 20px; }
+        .hobby-tag { display: inline-block; background: rgba(255,255,255,0.8); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; margin: 4px; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .mading-board { background: url('https://www.transparenttextures.com/patterns/cubes.png'), rgba(255, 255, 255, 0.4); border-radius: 16px; padding: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; border: 1px dashed #ccc; }
+        .polaroid { background: #fff; padding: 6px 6px 20px 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-radius: 4px; transition: transform 0.3s; position: relative; }
+        .polaroid::before { content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(-3deg); width: 40px; height: 12px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(4px); border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 1px 3px rgba(0,0,0,0.1); z-index: 2; }
+        .polaroid:nth-child(1) { transform: rotate(-4deg); } .polaroid:nth-child(2) { transform: rotate(3deg); } .polaroid:nth-child(3) { transform: rotate(2deg); } .polaroid:nth-child(4) { transform: rotate(-2deg); }
+        .polaroid:hover { transform: scale(1.05) rotate(0deg); z-index: 5; }
+        .polaroid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; background: #eee; border-radius: 2px;}
+        .polaroid-caption { font-family: 'Kalam', cursive; font-size: 0.8rem; text-align: center; margin-top: 5px; color: #555; }
+        .achievement-list { list-style: none; margin-bottom: 20px; }
+        .achievement-list li { background: rgba(255,255,255,0.7); padding: 10px; border-radius: 10px; margin-bottom: 8px; font-size: 0.85rem; display: flex; align-items: center; gap: 10px; }
+        .achievement-list li i { color: #f1c40f; }
+        .project-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .project-link { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; background: var(--accent-color); color: #fff; text-decoration: none; border-radius: 12px; font-weight: 600; font-size: 0.9rem; transition: all 0.3s; }
+        .project-link:hover { background: #5a4bcf; transform: translateX(5px); }
+
+        /* --- HALAMAN 3 (REAL LIFE / TMI) --- */
+        .tmi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 25px; }
+        .tmi-item { background: rgba(255,255,255,0.6); border-radius: 14px; padding: 15px 10px; text-align: center; border: 1px solid rgba(255,255,255,0.5); }
+        .tmi-icon { font-size: 1.5rem; margin-bottom: 5px; color: var(--accent-color); }
+        .tmi-label { font-size: 0.65rem; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+        .tmi-val { font-size: 0.9rem; font-weight: 700; margin-top: 3px;}
+
+        /* Playlist UI */
+        .playlist-wrapper { display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px; }
+        .playlist-card {
+            background: linear-gradient(145deg, #1e272e, #2f3640); color: #fff;
+            border-radius: 16px; padding: 12px 15px; display: flex; align-items: center;
+            gap: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        .album-art { width: 50px; height: 50px; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);}
+        .art-1 { background: #e1b12c; }
+        .art-2 { background: #9b59b6; }
+        .song-info { flex: 1; }
+        .song-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 2px; }
+        .song-artist { font-size: 0.7rem; color: #bdc3c7; }
+        .play-btn { background: #1dd1a1; color: #fff; width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1rem; cursor: pointer; border: none; }
+
+        /* Timeline Routine */
+        .timeline { border-left: 2px dashed rgba(108, 92, 231, 0.4); margin-left: 10px; padding-left: 20px; }
+        .timeline-item { position: relative; margin-bottom: 15px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -27px; top: 5px; width: 12px; height: 12px;
+            background: var(--accent-color); border-radius: 50%; box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.2);
+        }
+        .time { font-size: 0.75rem; font-weight: 700; color: var(--accent-color); }
+        .activity { font-size: 0.9rem; font-weight: 500; background: rgba(255,255,255,0.7); padding: 8px 12px; border-radius: 8px; margin-top: 5px; display: inline-block; }
+
+    </style>
+</head>
+<body>
+
+<!-- Navigation Dock -->
+<div class="nav-dock">
+    <button class="nav-btn active" data-target="page1" title="ID Card"><i class="fa-solid fa-id-badge"></i></button>
+    <button class="nav-btn" data-target="page2" title="Portfolio"><i class="fa-solid fa-rocket"></i></button>
+    <button class="nav-btn" data-target="page3" title="Real Life"><i class="fa-solid fa-heart-pulse"></i></button>
+</div>
+
+<div class="container">
+    
+    <!-- === HALAMAN 1: ID CARD === -->
+    <div id="page1" class="page active">
+        <div class="card-header">
+            <div class="school-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="school-name-kr">프리 감리교 제2 고등학교</div>
+        </div>
+        <div class="profile-frame">
+            <img src="Profil.png" alt="Foto Samuel" class="profile-img">
+        </div>
+        <div class="student-name">Samuel Jaya S. Sianipar</div>
+        <div class="student-id">ID: SMKFM2-2026 // 11-RPL</div>
+        <hr style="border: none; border-top: 1px solid rgba(0,0,0,0.05); margin-bottom: 20px;">
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">School / 학교</div>
+                <div class="info-value" style="font-size: 0.8rem;">SMK Free Methodist 2</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Major / 과</div>
+                <div class="info-value">RPL (소프트웨어)</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Grade / 학년</div>
+                <div class="info-value">11th Grade (2학년)</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Height / 키</div>
+                <div class="info-value">166 cm</div>
+            </div>
+        </div>
+        <div class="social-links">
+            <a href="https://www.instagram.com/chaji_ra01?igsh=MTY4ejNoMXB6OXNxYQ==" target="_blank" class="social-btn btn-ig">
+                <i class="fa-brands fa-instagram"></i><span>Instagram</span>
+            </a>
+            <a href="https://wa.me/6282184727462" target="_blank" class="social-btn btn-wa">
+                <i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span>
+            </a>
+            <a href="#" target="_blank" class="social-btn btn-tiktok">
+                <i class="fa-brands fa-tiktok"></i><span>TikTok</span>
+            </a>
+            <a href="#" target="_blank" class="social-btn btn-github">
+                <i class="fa-brands fa-github"></i><span>GitHub</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- === HALAMAN 2: PORTFOLIO & MADING === -->
+    <div id="page2" class="page">
+        <div class="page-title"><i class="fa-solid fa-gamepad"></i> Hobi <span>(취미)</span></div>
+        <div class="hobby-container">
+            <span class="hobby-tag">💻 Coding</span>
+            <span class="hobby-tag">🎧 Dengerin Musik</span>
+            <span class="hobby-tag">🌍 Eksplor Hal Random</span>
+            <span class="hobby-tag">📖 Baca Buku</span>
+        </div>
+
+        <div class="page-title"><i class="fa-regular fa-images"></i> Galeri Mading <span>(갤러리)</span></div>
+        <div class="mading-board">
+            <div class="polaroid"><img src="https://via.placeholder.com/150" alt="Foto 1"><div class="polaroid-caption">My Setup 💻</div></div>
+            <div class="polaroid"><img src="Friends.jpg" alt="Foto 2"><div class="polaroid-caption">With Friends ✨</div></div>
+            <div class="polaroid"><img src="https://via.placeholder.com/150" alt="Foto 3"><div class="polaroid-caption">School Life 🎒</div></div>
+            <div class="polaroid"><img src="Me.png" alt="Foto 4"><div class="polaroid-caption">Me! ✌️</div></div>
+        </div>
+
+        <div class="page-title"><i class="fa-solid fa-laptop-code"></i> Proyek Kode <span>(프로젝트)</span></div>
+        <div class="project-grid">
+            <a href="#" class="project-link"><span><i class="fa-regular fa-folder-open"></i> Aplikasi Kasir</span><i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#" class="project-link"><span><i class="fa-regular fa-folder-open"></i> Web Portofolio</span><i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <!-- === HALAMAN 3: REAL LIFE / TMI === -->
+    <div id="page3" class="page">
+        
+        <!-- TMI (Too Much Information) -->
+        <div class="page-title"><i class="fa-solid fa-fingerprint"></i> Fun Facts <span>(알아두면 쓸데없는 정보)</span></div>
+        <div class="tmi-grid">
+            <div class="tmi-item">
+                <div class="tmi-icon"><i class="fa-solid fa-users"></i></div>
+                <div class="tmi-label">Personality</div>
+                <div class="tmi-val">Ekstrovert</div>
+            </div>
+            <div class="tmi-item">
+                <div class="tmi-icon"><i class="fa-solid fa-glass-water"></i></div>
+                <div class="tmi-label">Drink</div>
+                <div class="tmi-val">Jus Alpukat</div>
+            </div>
+            <div class="tmi-item">
+                <div class="tmi-icon"><i class="fa-solid fa-bowl-food"></i></div>
+                <div class="tmi-label">Fav Food</div>
+                <div class="tmi-val">Nasi Goreng</div>
+            </div>
+        </div>
+
+        <!-- Playlist Sedang Diputar -->
+        <div class="page-title"><i class="fa-solid fa-headphones"></i> Heavy Rotation <span>(재생 중)</span></div>
+        <div class="playlist-wrapper">
+            <!-- Lagu 1 -->
+            <div class="playlist-card">
+                <div class="album-art art-1"><i class="fa-solid fa-music"></i></div>
+                <div class="song-info">
+                    <div class="song-title">Kota Ini Tak Sama Tanpamu</div>
+                    <div class="song-artist">Nadhif Basalamah</div>
+                </div>
+                <button class="play-btn"><i class="fa-solid fa-play"></i></button>
+            </div>
+            <!-- Lagu 2 -->
+            <div class="playlist-card">
+                <div class="album-art art-2"><i class="fa-solid fa-compact-disc"></i></div>
+                <div class="song-info">
+                    <div class="song-title">Beauty and a Beat</div>
+                    <div class="song-artist">Justin Bieber</div>
+                </div>
+                <button class="play-btn"><i class="fa-solid fa-play"></i></button>
+            </div>
+        </div>
+
+        <!-- Rutinitas Keseharian (Timeline) -->
+        <div class="page-title"><i class="fa-solid fa-clock"></i> Daily Routine <span>(일과)</span></div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="time">06:00 AM</div>
+                <div class="activity">Bangun tidur & siap-siap ke sekolah 🏫</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">07:30 AM - 15:00 PM</div>
+                <div class="activity">Sekolah di SMK Free Methodist 2 📚</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">15:10 PM -17.00 PM</div>
+                <div class="activity">Kadang Kadang eskul 🧑🏻‍💻</div>
+            </div>
+             <div class="timeline-item">
+                <div class="time">19:30 PM - 20.30 PM</div>
+                <div class="activity">Istirahat & nyari hal random seru di internet 🌍</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">20.30 PM - 21.00 PM</div>
+                <div class="activity">Belajar bahasa asing & santai baca buku 📖</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">20:00 PM - 21:00 PM</div>
+                <div class="activity">Ngoding Project RPL 💻</div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT UNTUK NAV DOCK -->
+<script>
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const pages = document.querySelectorAll('.page');
+
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            navBtns.forEach(b => b.classList.remove('active'));
+            pages.forEach(p => p.classList.remove('active'));
+
+            btn.classList.add('active');
+            const targetId = btn.getAttribute('data-target');
+            document.getElementById(targetId).classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>
